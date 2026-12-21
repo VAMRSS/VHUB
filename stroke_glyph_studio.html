@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stroke Glyph Studio v3</title>
+<title>Stroke Glyph Studio v4</title>
 <style>
 :root{--bg:#f4f5f7;--pn:#fff;--bd:#d6d9de;--tx:#1f2328;--mu:#667085;--ac:#2563eb;--wa:#d97706;--er:#dc2626;--ok:#059669;--sel:#dbeafe;--base:#2563eb}
 *{box-sizing:border-box}
@@ -65,7 +65,7 @@ button.dg{color:var(--er)}
 .sl label:hover{background:#f1f5f9}
 .wl{margin:6px 0;padding:6px 8px;background:#fffbeb;border:1px solid #fde68a;border-radius:5px;font-size:12px}
 .wl:empty{display:none}
-.fl{display:flex;align-items:center;gap:4px;padding:3px 4px;border:1px solid var(--bd);border-radius:6px;margin:3px 0;font-size:12px}.fl.sel{background:var(--sel);border-color:var(--ac)}.fl label{flex:1;min-width:0;display:flex;gap:6px;align-items:flex-start;word-break:break-all;line-height:1.35}.fl button{white-space:nowrap}.fl button.sm{padding:1px 7px;font-size:11px}.cr{margin-top:6px}.cr summary{cursor:pointer;font-size:12px;color:var(--mu)}#credits{white-space:pre-wrap;word-break:break-all}
+.fl{display:flex;align-items:center;gap:4px;padding:3px 4px;border:1px solid var(--bd);border-radius:6px;margin:3px 0;font-size:12px}.fl.sel{background:var(--sel);border-color:var(--ac)}.fl label{flex:1;min-width:0;display:flex;gap:6px;align-items:flex-start;word-break:break-all;line-height:1.35}.fl button{white-space:nowrap}.fl button.sm{padding:1px 7px;font-size:11px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12px}
 .kv>span:nth-child(odd){color:var(--mu)}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
@@ -91,13 +91,12 @@ button.dg{color:var(--er)}
 </head>
 <body>
 <header>
-  <h1>Stroke Glyph Studio <small>v3</small></h1>
+  <h1>Stroke Glyph Studio <small>v4</small></h1>
   <button type="button" class="tab on" data-page="pgLayout">文字入力・出力</button>
   <button type="button" class="tab" data-page="pgManage">文字管理</button>
   <span class="sp"></span>
   <span id="baseBadge"></span>
 </header>
-
 <!-- ================= 文字入力・出力 ================= -->
 <div class="page on" id="pgLayout">
 <section>
@@ -106,7 +105,6 @@ button.dg{color:var(--er)}
     <div class="row"><label>配置方法</label>
       <select id="L_mode"><option value="h">横書き</option><option value="v">縦書き</option><option value="path">パスに沿う</option></select></div>
   </div></details>
-
   <details class="pn" open><summary>文字の大きさ・間隔</summary><div class="bx">
     <div class="row"><label>文字の大きさ</label><input type="number" id="L_size" step="0.5" min="0.5"> mm <span class="hint">（文字本体の高さ＝仕様の60mm部分。100mm角の枠ではありません）</span></div>
     <div class="row"><label>文字間隔</label><input type="number" id="L_ls" step="0.1"> mm</div>
@@ -116,12 +114,10 @@ button.dg{color:var(--er)}
     <div class="row"><label>詰め時の余白</label><input type="number" id="L_sideB" step="1" min="0"> %</div>
     <div class="row"><label>揃え</label><select id="L_align"><option value="start">先頭（左・上）</option><option value="center">中央</option><option value="end">末尾（右・下）</option><option value="fit" class="only-path">パスの長さに均等割り</option></select></div>
   </div></details>
-
   <details class="pn only-flow" open><summary>位置</summary><div class="bx">
     <div class="row"><label>基準点 X / Y</label><input type="number" id="L_ox" step="1"><input type="number" id="L_oy" step="1"> mm</div>
     <p class="hint">横書き：1行目の上端／揃えの基準位置（左・中央・右）。縦書き：1列目の右端／上端。</p>
   </div></details>
-
   <details class="pn only-path" open><summary>パス</summary><div class="bx">
     <div class="row"><label>パスの種類</label><select id="L_pathSrc"><option value="arc">円弧（数値で指定）</option><option value="imp">SVGから取り込む</option></select></div>
     <div class="only-imp">
@@ -144,14 +140,12 @@ button.dg{color:var(--er)}
     <div class="row"><label>文字の向き</label><select id="L_pOrient"><option value="tan">パスに沿って回転</option><option value="up">常に正立</option></select></div>
     <div class="row"><label>文字の傾き</label><input type="number" id="L_pRot" step="5"> ° <span class="hint">（追加回転）</span></div>
   </div></details>
-
   <details class="pn" open><summary>用紙</summary><div class="bx">
     <div class="row"><label>用紙</label><select id="L_paper">
       <option value="custom">任意サイズ</option><option value="A4P">A4 縦（210×297）</option><option value="A4L">A4 横（297×210）</option><option value="A3L">A3 横（420×297）</option>
       <option value="HAGAKI">はがき（100×148）</option><option value="NAGA3">長形3号（120×235）</option></select></div>
     <div class="row"><label>幅 × 高さ</label><input type="number" id="L_pw" step="1" min="10"><input type="number" id="L_ph" step="1" min="10"> mm</div>
   </div></details>
-
   <details class="pn" open><summary>出力</summary><div class="bx">
     <div class="row"><label>線の太さ</label><input type="number" id="L_sw" step="0.05" min="0.05"> mm <span class="hint">（表示用）</span></div>
     <div class="row"><label><input type="checkbox" id="L_outBase"> 元フォントの文字も出力</label></div>
@@ -159,9 +153,9 @@ button.dg{color:var(--er)}
     <div class="row"><label><input type="checkbox" id="L_outGuide"> パスのガイドを出力（別レイヤー）</label></div>
     <div class="row"><label>ファイル名</label><input type="text" id="L_fname"></div>
     <div class="row"><button type="button" class="pr" id="btnOutSvg">SVGを出力</button></div>
+    <p class="hint">線は &lt;path&gt;（直線＋ベジェ曲線）で出力します。Inkscapeでそのままノード編集できます。</p>
   </div></details>
 </section>
-
 <section>
   <div class="pn">
     <div class="tb"><b>プレビュー</b>
@@ -181,7 +175,6 @@ button.dg{color:var(--er)}
   </div></div>
 </section>
 </div>
-
 <!-- ================= 文字管理 ================= -->
 <div class="page" id="pgManage">
 <section>
@@ -194,9 +187,8 @@ button.dg{color:var(--er)}
     <div class="row"><label>1文字の大きさ</label><input type="number" id="B_em" step="0.1" min="0.1"> 単位</div>
     <div class="row"><label>位置補正 X / Y</label><input type="number" id="B_x0" step="0.1"><input type="number" id="B_y0" step="0.1"> 単位</div>
     <div class="row"><button type="button" id="btnBaseAuto">漢字の大きさから自動設定</button></div>
-    <p class="hint">各フォントの文字を、自作文字と同じ文字枠に合わせるための値です。一覧の「調整」で対象を切り替え、編集画面で青い下書きと枠を見比べて調整できます。</p>
+    <p class="hint">各フォントの文字を、自作文字と同じ文字枠に合わせるための値です。編集画面で青い下書きと枠を見比べて調整できます。</p>
   </div></details>
-
   <details class="pn" open><summary>自作文字SVGの取り込み</summary><div class="bx">
     <div class="drop" id="drop">文字SVGをドラッグ＆ドロップ<br><span class="hint">（複数ファイル・フォルダ可）</span></div>
     <div class="row" style="margin-top:8px"><button type="button" id="btnFiles">ファイルを選択</button><button type="button" id="btnDir">フォルダを選択</button>
@@ -206,26 +198,25 @@ button.dg{color:var(--er)}
       同じ文字を取り込むと上書きされます。</p>
     <div class="stat" id="loadStat"></div>
   </div></details>
-
   <details class="pn"><summary>文字の仕様・取り込みの設定</summary><div class="bx">
     <div class="row"><b>文字枠の仕様</b><span class="hint">（100mm角の枠の中央に配置）</span></div>
     <div class="row"><label>文字の高さ</label><input type="number" id="D_specH" step="1" min="1" max="100"> mm</div>
     <div class="row"><label>半角の幅</label><input type="number" id="D_specHW" step="1" min="1" max="100"> mm</div>
     <div class="row"><label>全角・漢字の幅</label><input type="number" id="D_specFW" step="1" min="1" max="100"> mm</div>
-    <div class="row"><label>曲線の分割精度</label><input type="number" id="D_tolPct" step="0.01" min="0.005"> %</div>
+    <div class="row"><label><input type="checkbox" id="D_keepCurve"> 曲線をベジェ曲線のまま保持</label></div>
+    <div class="row"><label>曲線の分割精度</label><input type="number" id="D_tolPct" step="0.01" min="0.005"> % <span class="hint">（LFF出力・内部計算用）</span></div>
     <div class="row"><label>点の間引き</label><input type="number" id="D_simpPct" step="0.01" min="0"> %</div>
     <div class="row"><label><input type="checkbox" id="D_join"> 続いている線をつなぐ</label></div>
     <div class="row"><label><input type="checkbox" id="D_ignFrame"> 枠と同じ大きさの矩形を無視</label></div>
     <div class="row"><label><input type="checkbox" id="D_inclFill"> 塗りだけの図形も取り込む</label></div>
   </div></details>
-
   <details class="pn" open><summary>データ</summary><div class="bx">
     <div class="row"><button type="button" id="btnBackup">自作文字をバックアップ</button><button type="button" id="btnRestore">復元</button><input type="file" id="fRestore" accept=".json" hidden></div>
     <div class="row"><b>フォントとして書き出す</b></div>
     <div class="row"><label>フォント名</label><input type="text" id="fxName" value="MyStroke" style="max-width:150px"></div>
     <div class="row"><label><input type="checkbox" id="fxBase"> 自作文字がない文字を元フォントで補う</label></div>
     <div class="row"><button type="button" class="pr" id="btnFxLff">LFF</button><button type="button" class="pr" id="btnFxSvg">SVGフォント</button><button type="button" id="btnFxJson">座標JSON</button><button type="button" id="btnFxZip">1文字SVG（ZIP）</button></div>
-    <p class="hint">LFF：LibreCAD形式（文字の高さ＝9単位、本体の下端＝0）。SVGフォント：本体の高さ＝1000単位、送り幅つき（Inkscapeの「Hershey Text」拡張でフォントファイルとして指定する用途を想定）。1文字SVG：100mm角の仕様どおりに正規化したSVG。</p>
+    <p class="hint">SVGフォント・1文字SVG・座標JSON（paths）は曲線を保持します。LFFは曲線を持てない形式のため、曲線は細かい折れ線に変換して書き出します（文字の高さ＝9単位、本体の下端＝0）。</p>
     <hr style="border:none;border-top:1px solid var(--bd);margin:10px 0">
     <div class="row"><label><input type="checkbox" id="embOwn" checked> 自作文字も含める</label></div>
     <div class="row"><button type="button" class="pr" id="btnEmbed">元フォント入りHTMLを書き出す</button></div>
@@ -233,7 +224,6 @@ button.dg{color:var(--er)}
     <div class="row"><button type="button" class="dg" id="btnClearOwn">自作文字をすべて削除</button></div>
   </div></details>
 </section>
-
 <section>
   <div class="pn">
     <div class="tb"><b>自作文字</b><span id="cnt" class="hint"></span><span class="sp"></span>
@@ -242,7 +232,6 @@ button.dg{color:var(--er)}
     </div>
     <div id="grid"></div><div class="pg" id="pager"></div>
   </div>
-
   <details class="pn" open><summary>収録状況のチェック・下書きの書き出し</summary><div class="bx">
     <p class="hint">使う予定の文字を貼り付けると、自作文字の有無を調べます。文字をクリックすると、その1文字の下書きSVGを書き出します。</p>
     <div class="row">
@@ -256,7 +245,6 @@ button.dg{color:var(--er)}
     <div class="row"><span class="hint" id="covOwnN"></span></div>
   </div></details>
 </section>
-
 <section id="editor">
   <div class="pn">
     <div class="tb"><b>文字の編集</b><span class="sp"></span><button type="button" id="btnPrev">◀</button><button type="button" id="btnNext">▶</button></div>
@@ -264,7 +252,6 @@ button.dg{color:var(--er)}
   </div>
 </section>
 </div>
-
 <div id="host"></div>
 <div id="toast"></div>
 <script id="sfbEmbed" type="application/json">null</script>
@@ -276,7 +263,6 @@ const $=id=>document.getElementById(id);
 const NS='http://www.w3.org/2000/svg',INK='http://www.inkscape.org/namespaces/inkscape';
 const ASC=1,CEN=0.5;   // 1em＝文字本体の高さ（仕様：100mm角の枠の中央に高さ60mm）
 const COLORS=['#2563eb','#dc2626','#059669','#d97706','#7c3aed','#db2777','#0891b2','#65a30d','#ea580c','#4f46e5'];
-
 /* ================= utilities ================= */
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),2600);}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -289,7 +275,6 @@ function safeName(s){return(s||'output').replace(/[\\/:*?"<>|\s]+/g,'_');}
 const BADFN=/[\\/:*?"<>|.\s]/;
 function tplName(ch){return'U+'+hex(ch)+(BADFN.test(ch)||ch.codePointAt(0)<0x21?'':'_'+ch)+'.svg';}
 function isHalf(ch){const c=ch.codePointAt(0);return c<0x1100||(c>=0xFF61&&c<=0xFFDC)||(c>=0x2000&&c<=0x206F&&!'…‥※'.includes(ch));}
-
 function charFromName(fn){
   let b=fn.replace(/^.*[\\/]/,'').replace(/\.svg$/i,'');
   try{b=b.normalize('NFC');}catch(e){}
@@ -303,7 +288,6 @@ function charFromName(fn){
   for(let i=tk.length-1;i>=0;i--){const o=one(tk[i]);if(o)return o;}
   return'';
 }
-
 /* ================= SVG geometry ================= */
 const I=[1,0,0,1,0,0];
 function mul(m,n){return[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],m[0]*n[2]+m[2]*n[3],m[1]*n[2]+m[3]*n[3],m[0]*n[4]+m[2]*n[5]+m[4],m[1]*n[4]+m[3]*n[5]+m[5]];}
@@ -327,7 +311,10 @@ function parseTf(str){
   }
   return m;
 }
-function flattenPath(d,tol){
+/* パス → ノード列（曲線を保持）
+   1本の線＝[[x,y], …]。各要素は [x,y]＝始点または直線, [x1,y1,x2,y2,x,y]＝3次ベジェ。
+   2次ベジェ・円弧は3次ベジェに変換（円弧は90°以下に分割）。 */
+function parsePathNodes(d){
   const subs=[];let cur=null,cx=0,cy=0,sx=0,sy=0,pc=null,pq=null;let i=0;const n=d.length;
   const numRe=/[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?/y;
   const skip=()=>{while(i<n&&/[\s,]/.test(d[i]))i++;};
@@ -335,19 +322,12 @@ function flattenPath(d,tol){
   const flag=()=>{skip();const c=d[i];if(c==='0'||c==='1'){i++;return c==='1';}throw new Error('円弧フラグの読取エラー');};
   const more=()=>{skip();return i<n&&/[-+.\d]/.test(d[i]);};
   const moveTo=(x,y)=>{if(cur&&cur.length>1)subs.push(cur);cur=[[x,y]];cx=sx=x;cy=sy=y;};
-  const lineTo=(x,y)=>{if(!cur)cur=[[cx,cy]];cur.push([x,y]);cx=x;cy=y;};
-  const cubic=(x0,y0,x1,y1,x2,y2,x3,y3,dep)=>{
-    const dx=x3-x0,dy=y3-y0,L=Math.hypot(dx,dy);let d1,d2;
-    if(L<1e-12){d1=Math.hypot(x1-x0,y1-y0);d2=Math.hypot(x2-x0,y2-y0);}
-    else{d1=Math.abs((x1-x0)*dy-(y1-y0)*dx)/L;d2=Math.abs((x2-x0)*dy-(y2-y0)*dx)/L;}
-    if(Math.max(d1,d2)<=tol||dep>16){lineTo(x3,y3);return;}
-    const ax=(x0+x1)/2,ay=(y0+y1)/2,bx=(x1+x2)/2,by=(y1+y2)/2,ex=(x2+x3)/2,ey=(y2+y3)/2;
-    const fx=(ax+bx)/2,fy=(ay+by)/2,gx=(bx+ex)/2,gy=(by+ey)/2,hx=(fx+gx)/2,hy=(fy+gy)/2;
-    cubic(x0,y0,ax,ay,fx,fy,hx,hy,dep+1);cubic(hx,hy,gx,gy,ex,ey,x3,y3,dep+1);
-  };
-  const quad=(x0,y0,x1,y1,x2,y2)=>cubic(x0,y0,x0+2/3*(x1-x0),y0+2/3*(y1-y0),x2+2/3*(x1-x2),y2+2/3*(y1-y2),x2,y2,0);
-  const arc=(x1,y1,rx,ry,phi,fa,fs,x2,y2)=>{
-    if(x1===x2&&y1===y2)return;
+  const need=()=>{if(!cur)cur=[[cx,cy]];};
+  const lineTo=(x,y)=>{need();cur.push([x,y]);cx=x;cy=y;};
+  const cubicTo=(x1,y1,x2,y2,x,y)=>{need();cur.push([x1,y1,x2,y2,x,y]);cx=x;cy=y;};
+  const quadTo=(x1,y1,x,y)=>cubicTo(cx+2/3*(x1-cx),cy+2/3*(y1-cy),x+2/3*(x1-x),y+2/3*(y1-y),x,y);
+  const arcTo=(rx,ry,phi,fa,fs,x2,y2)=>{
+    const x1=cx,y1=cy;if(x1===x2&&y1===y2)return;
     rx=Math.abs(rx);ry=Math.abs(ry);if(!rx||!ry){lineTo(x2,y2);return;}
     const p=phi*Math.PI/180,c=Math.cos(p),s=Math.sin(p);
     const dx=(x1-x2)/2,dy=(y1-y2)/2,x1p=c*dx+s*dy,y1p=-s*dx+c*dy;
@@ -360,11 +340,11 @@ function flattenPath(d,tol){
     const t1=ang(1,0,(x1p-cxp)/rx,(y1p-cyp)/ry);
     let dt=ang((x1p-cxp)/rx,(y1p-cyp)/ry,(-x1p-cxp)/rx,(-y1p-cyp)/ry);
     if(!fs&&dt>0)dt-=2*Math.PI;else if(fs&&dt<0)dt+=2*Math.PI;
-    const r=Math.max(rx,ry);let seg=1;
-    if(r>tol){const st=2*Math.acos(Math.max(-1,1-tol/r));seg=Math.ceil(Math.abs(dt)/st);}
-    seg=Math.min(Math.max(seg,2),720);
-    for(let k=1;k<=seg;k++){const t=t1+dt*k/seg,ex=rx*Math.cos(t),ey=ry*Math.sin(t);
-      if(k===seg)lineTo(x2,y2);else lineTo(c*ex-s*ey+ccx,s*ex+c*ey+ccy);}
+    const ns=Math.max(1,Math.ceil(Math.abs(dt)/(Math.PI/2)-1e-9)),h=dt/ns,k=4/3*Math.tan(h/4);
+    const E=t=>[c*rx*Math.cos(t)-s*ry*Math.sin(t)+ccx,s*rx*Math.cos(t)+c*ry*Math.sin(t)+ccy];
+    const Dv=t=>[-c*rx*Math.sin(t)-s*ry*Math.cos(t),-s*rx*Math.sin(t)+c*ry*Math.cos(t)];
+    for(let j=0;j<ns;j++){const ta=t1+h*j,tb=ta+h,a=E(ta),b=j===ns-1?[x2,y2]:E(tb),da=Dv(ta),db=Dv(tb);
+      cubicTo(a[0]+k*da[0],a[1]+k*da[1],b[0]-k*db[0],b[1]-k*db[1],b[0],b[1]);}
   };
   let cmd=null;
   while(true){
@@ -379,16 +359,16 @@ function flattenPath(d,tol){
         case'H':{let x=num();if(rel)x+=cx;lineTo(x,cy);pc=pq=null;break;}
         case'V':{let y=num();if(rel)y+=cy;lineTo(cx,y);pc=pq=null;break;}
         case'C':{const a=[num(),num(),num(),num(),num(),num()];if(rel)for(let k=0;k<6;k+=2){a[k]+=cx;a[k+1]+=cy;}
-          if(!cur)cur=[[cx,cy]];cubic(cx,cy,a[0],a[1],a[2],a[3],a[4],a[5],0);pc=[a[2],a[3]];pq=null;break;}
+          cubicTo(a[0],a[1],a[2],a[3],a[4],a[5]);pc=[a[2],a[3]];pq=null;break;}
         case'S':{const a=[num(),num(),num(),num()];if(rel)for(let k=0;k<4;k+=2){a[k]+=cx;a[k+1]+=cy;}
-          const x1=pc?2*cx-pc[0]:cx,y1=pc?2*cy-pc[1]:cy;if(!cur)cur=[[cx,cy]];cubic(cx,cy,x1,y1,a[0],a[1],a[2],a[3],0);pc=[a[0],a[1]];pq=null;break;}
+          const x1=pc?2*cx-pc[0]:cx,y1=pc?2*cy-pc[1]:cy;cubicTo(x1,y1,a[0],a[1],a[2],a[3]);pc=[a[0],a[1]];pq=null;break;}
         case'Q':{const a=[num(),num(),num(),num()];if(rel)for(let k=0;k<4;k+=2){a[k]+=cx;a[k+1]+=cy;}
-          if(!cur)cur=[[cx,cy]];quad(cx,cy,a[0],a[1],a[2],a[3]);pq=[a[0],a[1]];pc=null;break;}
+          quadTo(a[0],a[1],a[2],a[3]);pq=[a[0],a[1]];pc=null;break;}
         case'T':{let x=num(),y=num();if(rel){x+=cx;y+=cy;}const x1=pq?2*cx-pq[0]:cx,y1=pq?2*cy-pq[1]:cy;
-          if(!cur)cur=[[cx,cy]];quad(cx,cy,x1,y1,x,y);pq=[x1,y1];pc=null;break;}
+          quadTo(x1,y1,x,y);pq=[x1,y1];pc=null;break;}
         case'A':{const rx=num(),ry=num(),ph=num(),fa=flag(),fs=flag();let x=num(),y=num();if(rel){x+=cx;y+=cy;}
-          if(!cur)cur=[[cx,cy]];arc(cx,cy,rx,ry,ph,fa,fs,x,y);cx=x;cy=y;pc=pq=null;break;}
-        case'Z':{if(cur){cur.push([sx,sy]);if(cur.length>1)subs.push(cur);cur=null;}cx=sx;cy=sy;pc=pq=null;break;}
+          need();arcTo(rx,ry,ph,fa,fs,x,y);cx=x;cy=y;pc=pq=null;break;}
+        case'Z':{if(cur){const l=cur[cur.length-1];if(Math.abs(l[l.length-2]-sx)>1e-9||Math.abs(l[l.length-1]-sy)>1e-9)cur.push([sx,sy]);if(cur.length>1)subs.push(cur);cur=null;}cx=sx;cy=sy;pc=pq=null;break;}
         default:throw new Error('未対応の命令: '+cmd);
       }
       first=false;
@@ -396,6 +376,31 @@ function flattenPath(d,tol){
   }
   if(cur&&cur.length>1)subs.push(cur);
   return subs;
+}
+/* ノード列 → 折れ線（表示範囲・LFF・パス計算用） */
+function flattenNodes(nd,tol){
+  const out=[[nd[0][0],nd[0][1]]];let px=nd[0][0],py=nd[0][1];
+  const cub=(x0,y0,x1,y1,x2,y2,x3,y3,dep)=>{
+    const dx=x3-x0,dy=y3-y0,L=Math.hypot(dx,dy);let d1,d2;
+    if(L<1e-12){d1=Math.hypot(x1-x0,y1-y0);d2=Math.hypot(x2-x0,y2-y0);}
+    else{d1=Math.abs((x1-x0)*dy-(y1-y0)*dx)/L;d2=Math.abs((x2-x0)*dy-(y2-y0)*dx)/L;}
+    if(Math.max(d1,d2)<=tol||dep>16){out.push([x3,y3]);return;}
+    const ax=(x0+x1)/2,ay=(y0+y1)/2,bx=(x1+x2)/2,by=(y1+y2)/2,ex=(x2+x3)/2,ey=(y2+y3)/2;
+    const fx=(ax+bx)/2,fy=(ay+by)/2,gx=(bx+ex)/2,gy=(by+ey)/2,hx=(fx+gx)/2,hy=(fy+gy)/2;
+    cub(x0,y0,ax,ay,fx,fy,hx,hy,dep+1);cub(hx,hy,gx,gy,ex,ey,x3,y3,dep+1);
+  };
+  for(let i=1;i<nd.length;i++){const q=nd[i];if(q.length===2)out.push([q[0],q[1]]);else cub(px,py,q[0],q[1],q[2],q[3],q[4],q[5],0);px=q[q.length-2];py=q[q.length-1];}
+  return out;
+}
+function flattenPath(d,tol){return parsePathNodes(d).map(nd=>flattenNodes(nd,tol));}
+function mapNodes(nd,f){return nd.map(q=>{if(q.length===2)return f([q[0],q[1]]);const a=f([q[0],q[1]]),b=f([q[2],q[3]]),c=f([q[4],q[5]]);return[a[0],a[1],b[0],b[1],c[0],c[1]];});}
+function hasCurve(nd){return nd.some(q=>q.length===6);}
+/* ノード列 → SVGパスのd（f：座標変換） */
+function nodesD(nd,f,dg=3){
+  let s='';const P=(x,y)=>fmt(x,dg)+','+fmt(y,dg);
+  for(let i=0;i<nd.length;i++){const r=f?mapNodes([nd[i]],f)[0]:nd[i];
+    s+=i===0?'M'+P(r[0],r[1]):r.length===2?' L'+P(r[0],r[1]):' C'+P(r[0],r[1])+' '+P(r[2],r[3])+' '+P(r[4],r[5]);}
+  return s;
 }
 function fa(el,n){const v=parseFloat(el.getAttribute(n));return isFinite(v)?v:0;}
 function shapeD(el){
@@ -456,8 +461,9 @@ function parseSvg(src,opt){
       if(!hasS&&!hasF)return;
       const fillOnly=!hasS&&hasF;if(fillOnly&&!opt.inclFill)return;
       const sc=Math.sqrt(Math.abs(Me[0]*Me[3]-Me[1]*Me[2]))||1;
-      let subs;try{subs=flattenPath(d,tol/sc);}catch(e){errs++;return;}
-      for(const sp of subs){out.strokes.push({pts:sp.map(p=>ap(Me,p[0],p[1])),fill:fillOnly,tag:t});if(fillOnly)nFill++;}
+      let subs;try{subs=parsePathNodes(d);}catch(e){errs++;return;}
+      const T=p=>ap(Me,p[0],p[1]);
+      for(const nd of subs){out.strokes.push({pts:flattenNodes(nd,tol/sc).map(T),nodes:mapNodes(nd,T),fill:fillOnly,tag:t});if(fillOnly)nFill++;}
     };
     for(const c of root.children)proc(c,I,0);
     if(!out.vb){let a=Infinity,b=Infinity,c=-Infinity,e=-Infinity;
@@ -485,7 +491,6 @@ function rdp(pts,eps){
   return pts.filter((_,k)=>keep[k]);
 }
 function bbox(strokes){let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;for(const s of strokes)for(const p of s){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}return isFinite(x0)?{x0,x1,y0,y1}:null;}
-
 /* ================= LFF ================= */
 function parseLff(text){
   const raw=new Map();let cur=null;const meta={};
@@ -518,7 +523,6 @@ function parseLff(text){
   for(const ch of raw.keys()){const st=build(ch,0);if(st.length)glyphs.set(ch,{st,bb:bbox(st)});}
   return{glyphs,meta};
 }
-
 /* ================= ZIP (store) ================= */
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
 function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;}
@@ -540,16 +544,14 @@ function makeZip(files){
   e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
   return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/zip'});
 }
-
 /* ================= IndexedDB ================= */
 let idb=null;
 function openDb(){return new Promise(r=>{try{const q=indexedDB.open('stroke_glyph_studio',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>{idb=q.result;r(idb);};q.onerror=()=>r(null);}catch(e){r(null);}});}
 function idbGet(k){return new Promise(r=>{if(!idb)return r(undefined);try{const q=idb.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined);}catch(e){r(undefined);}});}
 const _pt={};
 function idbPut(k,v,delay=500){clearTimeout(_pt[k]);_pt[k]=setTimeout(()=>{if(!idb)return;try{idb.transaction('kv','readwrite').objectStore('kv').put(typeof v==='function'?v():v,k);}catch(e){}},delay);}
-
 /* ================= state ================= */
-const DDEF={specH:60,specHW:40,specFW:60,tolPct:0.1,simpPct:0.05,join:true,ignFrame:true,inclFill:true};
+const DDEF={specH:60,specHW:40,specFW:60,keepCurve:true,tolPct:0.1,simpPct:0.05,join:true,ignFrame:true,inclFill:true};
 const D=Object.assign({},DDEF);           // DB settings
 let G=[],nextId=1;                         // own glyphs
 let BASE=null;                             // {name,text,glyphs,calib:{em,x0,y0}}
@@ -558,7 +560,6 @@ function bump(){VER++;RC.clear();}
 let charMap=new Map();
 function rebuildMap(){charMap=new Map();for(const g of G){if(g.char&&!charMap.has(g.char))charMap.set(g.char,g);}}
 function dupCount(ch){let n=0;for(const g of G)if(g.char===ch)n++;return n;}
-
 /* own glyph -> em (u right, v up, baseline 0) */
 function frameOf(g){return g.p.vb||{x:0,y:0,w:100,h:100};}
 function isHalfCh(ch,wc){return wc==='half'?true:wc==='full'?false:isHalf(ch||'A');}
@@ -572,20 +573,25 @@ function mapper(g){
   const sc=(g.adj.scale||100)/100,dx=(g.adj.dx||0)/100,dy=(g.adj.dy||0)/100;
   return([x,y])=>[((x-L)/B-fw/2)*sc+fw/2+dx,((Bt-y)/B-0.5)*sc+0.5+dy];
 }
+const samePt=(a,b)=>Math.abs(a[0]-b[0])<=1e-7&&Math.abs(a[1]-b[1])<=1e-7;
 function normOwn(g){
   const mp=mapper(g),off=new Set(g.off||[]);let st=[];
   g.p.strokes.forEach((s,k)=>{if(off.has(k))return;const q=[];
-    for(const p of s.pts.map(mp)){const l=q[q.length-1];if(!l||Math.abs(l[0]-p[0])>1e-7||Math.abs(l[1]-p[1])>1e-7)q.push(p);}
-    if(q.length===1)q.push(q[0].slice());st.push({pts:q,src:k});});
+    for(const p of s.pts.map(mp)){const l=q[q.length-1];if(!l||!samePt(l,p))q.push(p);}
+    if(q.length===1)q.push(q[0].slice());
+    let nd=(D.keepCurve&&s.nodes)?mapNodes(s.nodes,mp):q.map(p=>p.slice());
+    const nn=[nd[0]];for(let i=1;i<nd.length;i++){const a=nd[i],pr=nn[nn.length-1];if(a.length===2&&samePt([pr[pr.length-2],pr[pr.length-1]],a))continue;nn.push(a);}
+    if(nn.length===1)nn.push(nn[0].slice(0,2));
+    st.push({pts:q,nodes:nn,src:k});});
   if(D.join&&st.length>1){const j=[st[0]];for(let k=1;k<st.length;k++){const a=j[j.length-1],b=st[k],e=a.pts[a.pts.length-1],s0=b.pts[0];
-    if(Math.hypot(e[0]-s0[0],e[1]-s0[1])<1e-4)a.pts=a.pts.concat(b.pts.slice(1));else j.push(b);}st=j;}
-  const eps=D.simpPct/100;st.forEach(s=>{const r=rdp(s.pts,eps);if(r.length>=2)s.pts=r;});
+    if(Math.hypot(e[0]-s0[0],e[1]-s0[1])<1e-4){a.pts=a.pts.concat(b.pts.slice(1));a.nodes=a.nodes.concat(b.nodes.slice(1));}else j.push(b);}st=j;}
+  const eps=D.simpPct/100;st.forEach(s=>{const r=rdp(s.pts,eps);if(r.length>=2){s.pts=r;if(!hasCurve(s.nodes))s.nodes=r.map(p=>p.slice());}});
   const fw=specFw(gHalf(g));
   const adv=(g.adj.adv!==''&&g.adj.adv!=null&&isFinite(+g.adj.adv))?+g.adj.adv/100:fw;
-  return{st,strokes:st.map(s=>s.pts),fw,adv,bb:bbox(st.map(s=>s.pts))};
+  return{st,strokes:st.map(s=>s.pts),curves:st.map(s=>s.nodes),fw,adv,bb:bbox(st.map(s=>s.pts))};
 }
-/* ---- 元フォント（読込フォント＋内蔵フォント） ---- */
-const BUILT={};                            // id -> {id,name,raw:Map,cache:Map,parse,calib,defCal,credit}
+/* ---- 元フォント ---- */
+const BUILT={};
 const FDEF={order:['user'],on:{user:true},cal:{}};
 const FS=JSON.parse(JSON.stringify(FDEF));
 function saveFonts(){idbPut('fonts',()=>FS,50);}
@@ -606,7 +612,7 @@ function normBase(ch){
   const half=isHalf(ch),hx=half?(c.xh||0):0;
   const strokes=g.st.map(s=>s.map(([x,y])=>[(x-c.x0)/c.em+hx,(y-c.y0)/c.em]));
   const fw=g.adv!=null?g.adv/c.em:specFw(half);
-  return{strokes,fw,adv:fw,bb:bbox(strokes),font:f.id||'user',fontName:f.name};
+  return{strokes,curves:strokes,fw,adv:fw,bb:bbox(strokes),font:f.id||'user',fontName:f.name};
 }
 function resolve(ch){
   if(RC.has(ch))return RC.get(ch);
@@ -632,7 +638,6 @@ function calcCalib(f){
   return c;
 }
 function autoCalib(){if(!BASE)return;const c=calcCalib(BASE);if(c)BASE.calib=c;}
-
 /* ---- KST（CSF/1形式：KST32B.TXT など）→ LFFテキスト ---- */
 function jisToChar(code,dec){
   if(code<0x80)return code>0x20&&code<0x7F?String.fromCharCode(code):null;
@@ -673,19 +678,17 @@ function kstToLff(buf,name){
     const st=decodeCsf(ln.subarray(j,k));if(st.length)recs.push([ch,st]);
   }
   if(recs.length<20)throw new Error('KST（CSF/1）形式の文字データが見つかりません');
-  // 生データは y=0 が上。上下の向きを「T」「丁」「下」の横画の位置で確認し、上向き座標へ変換
+  // 生データは y=0 が上。上下の向きを「T」「丁」の横画の位置で確認し、上向き座標へ変換
   const H=31;let flip=true;
   const probe=recs.find(r=>r[0]==='T')||recs.find(r=>r[0]==='Ｔ')||recs.find(r=>r[0]==='丁');
   if(probe){const all=probe[1].flat();const ys=all.map(p=>p[1]),mn=Math.min(...ys),mx=Math.max(...ys);
     let best=null;for(const sk of probe[1])for(let q=1;q<sk.length;q++){const a=sk[q-1],b=sk[q];if(a[1]===b[1]){const w=Math.abs(a[0]-b[0]);if(!best||w>best.w)best={w,y:a[1]};}}
-    if(best){flip=(best.y-mn)<=(mx-best.y);}}  // 横画が y の小さい側 → y=0 が上
+    if(best){flip=(best.y-mn)<=(mx-best.y);}}
   const seen=new Set();let out=`# Format: LibreCAD Font 1\n# Name: ${name}（KSTから変換）\n# Source: KST CSF/1\n# Flip: ${flip}\n\n`;
   for(const[ch,st]of recs){if(seen.has(ch))continue;seen.add(ch);
     out+=`[${ch.codePointAt(0).toString(16).padStart(4,'0')}] ${ch}\n`+st.map(sk=>sk.map(([px,py])=>px+','+(flip?H-py:py)).join(';')).join('\n')+'\n\n';}
   return out;
 }
-
-async function loadBuiltins(){}
 function setBase(name,text,calib){
   if(calib&&calib.v!==3)calib=null;   // 旧仕様の補正値は作り直す
   const r=parseLff(text);if(!r.glyphs.size)throw new Error('LFFの文字データが見つかりません');
@@ -696,13 +699,13 @@ function setBase(name,text,calib){
 function saveBase(){idbPut('base',()=>BASE?{name:BASE.name,text:BASE.text,calib:BASE.calib}:null,50);}
 function saveDb(){idbPut('db',()=>({settings:D,glyphs:G.map(g=>({name:g.name,src:g.src,char:g.char,adj:g.adj,off:g.off||[]}))}));}
 function parseOwn(src){return parseSvg(src,{tolPct:D.tolPct,ignFrame:D.ignFrame,inclFill:D.inclFill});}
-
 /* ================= template SVG ================= */
 function makeTemplate(ch){
   const own=charMap.get(ch);const on=own?normOwn(own):null;
   const half=own?gHalf(own):isHalf(ch),fw=specFw(half);
   const B=D.specH,bw=fw*B,L=50-bw/2,T=50-B/2,Bt=50+B/2;
-  const toS=([u,v])=>fmt(L+u*B,3)+','+fmt(Bt-v*B,3);
+  const toP=([u,v])=>[L+u*B,Bt-v*B];
+  const toS=p=>{const q=toP(p);return fmt(q[0],3)+','+fmt(q[1],3);};
   const b=normBase(ch);
   let guide=`<rect x="0" y="0" width="100" height="100" fill="none" stroke="#9ca3af" stroke-width="0.3"/>
   <rect x="${fmt(L)}" y="${fmt(T)}" width="${fmt(bw)}" height="${fmt(B)}" fill="none" stroke="#f59e0b" stroke-width="0.4"/>
@@ -711,10 +714,10 @@ function makeTemplate(ch){
   <text x="1.5" y="4" font-size="3" fill="#9ca3af" font-family="sans-serif">U+${hex(ch)}  ${half?'半角':'全角'} ${fmt(bw,1)}×${fmt(B,1)}mm</text>`;
   if(b){guide+=`\n  <g fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6">\n`+b.strokes.map(s=>`   <polyline points="${s.map(toS).join(' ')}"/>`).join('\n')+'\n  </g>';
     guide+=`\n  <g fill="#3b82f6" font-size="3" font-family="sans-serif">`+b.strokes.map((s,k)=>{const[x,y]=toS(s[0]).split(',');return`<text x="${x}" y="${+y-1}">${k+1}</text>`;}).join('')+'</g>';}
-  const draw=on?on.strokes.map(s=>`  <polyline points="${s.map(toS).join(' ')}"/>`).join('\n'):'';
+  const draw=on?on.curves.map(n=>`  <path d="${nodesD(n,toP)}"/>`).join('\n'):'';
   return`<?xml version="1.0" encoding="UTF-8"?>
 <!-- Stroke Glyph Studio 下書き：「${esc(ch)}」(U+${hex(ch)})  枠100mm角／文字本体 ${fmt(bw,1)}×${fmt(B,1)}mm（中央配置・橙の枠）
-     「自作ストローク」レイヤーに線（塗りなし）で、橙の枠を基準に描いてください。「下書き」レイヤーは取り込み時に無視されます。 -->
+     「自作ストローク」レイヤーに線（塗りなし）で、橙の枠を基準に描いてください。曲線（ベジェ）のまま描いて構いません。「下書き」レイヤーは取り込み時に無視されます。 -->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
  width="100mm" height="100mm" viewBox="0 0 100 100" data-sfb="glyph" data-sfb-char="${esc(ch)}" data-sfb-baseline="${fmt(Bt)}" data-sfb-spec="cell100">
  <g id="sfb_guide" data-sfb-guide="1" inkscape:groupmode="layer" inkscape:label="下書き（取込時は無視）" sodipodi:insensitive="true">
@@ -732,9 +735,9 @@ function exportTemplates(chars,label){
   const z=makeZip(chars.map(c=>({name:tplName(c),data:makeTemplate(c)})));
   download(`下書き_${label||''}${chars.length}文字.zip`,z);toast(chars.length+'文字の下書きを書き出しました');
 }
-
 /* ================= 文字管理 UI ================= */
 let selId=null,page=0;const PER=240;
+const yFlip=([u,v])=>[u,-v];
 function glyphThumb(g,big){
   const n=normOwn(g);const sw=big?0.012:0.024;
   const b=big?normBase(g.char):null;
@@ -751,7 +754,7 @@ function glyphThumb(g,big){
     const off=new Set(g.off||[]),mp=mapper(g);
     g.p.strokes.forEach((st,k)=>{if(!off.has(k))return;s+=`<polyline data-k="${k}" points="${st.pts.map(mp).map(p=>fmt(p[0])+','+fmt(-p[1])).join(' ')}" fill="none" stroke="#94a3b8" stroke-width="${sw}" stroke-dasharray="${sw*2}"/>`;});}
   n.st.forEach((st,k)=>{const col=big?COLORS[k%COLORS.length]:'#111827';
-    s+=`<polyline data-k="${st.src}" points="${st.pts.map(p=>fmt(p[0])+','+fmt(-p[1])).join(' ')}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    s+=`<path data-k="${st.src}" d="${nodesD(st.nodes,yFlip,4)}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
     if(big){const p=st.pts[0];s+=`<circle cx="${fmt(p[0])}" cy="${fmt(-p[1])}" r="${sw*1.6}" fill="${col}"/><text x="${fmt(p[0]+sw*2)}" y="${fmt(-p[1]-sw*2)}" font-size="0.055" fill="${col}" font-family="sans-serif">${k+1}</text>`;}});
   return s+'</svg>';
 }
@@ -788,7 +791,7 @@ function renderEditor(){
   <div class="row"><button type="button" id="e_tpl">編集用SVGを書き出す</button><button type="button" id="e_reset">調整リセット</button><span class="sp"></span><button type="button" class="dg" id="e_del">削除</button></div>
   <div class="wl">${esc(g.p.warn.join(' / '))}</div>
   <div class="row"><b>線（${g.p.strokes.length}本）</b><span class="hint">チェックを外すと使わない</span></div>
-  <div class="sl" id="e_sl">${g.p.strokes.map((s,k)=>{const on=!(g.off||[]).includes(k);return`<label data-k="${k}"><input type="checkbox" data-k="${k}" ${on?'checked':''}>線 ${k+1}<span class="hint">${s.tag}${s.fill?'・塗り':''}・${s.pts.length}点</span></label>`;}).join('')}</div>
+  <div class="sl" id="e_sl">${g.p.strokes.map((s,k)=>{const on=!(g.off||[]).includes(k);const cv=s.nodes&&hasCurve(s.nodes);return`<label data-k="${k}"><input type="checkbox" data-k="${k}" ${on?'checked':''}>線 ${k+1}<span class="hint">${s.tag}${s.fill?'・塗り':''}${cv?'・曲線':'・直線'}・ノード${s.nodes?s.nodes.length:s.pts.length}</span></label>`;}).join('')}</div>
   <div class="kv" style="margin-top:8px"><span>ファイル</span><span>${esc(g.name)}</span><span>キャンバス</span><span>${fmt(frameOf(g).w,2)} × ${fmt(frameOf(g).h,2)}${g.p.baseline!=null?'（下書きSVG）':''}</span>${g.p.info?`<span>処理</span><span>${esc(g.p.info)}</span>`:''}</div>`;
   setEdView(g);
   const upd=()=>{g.adj.dx=+$('e_dx').value||0;g.adj.dy=+$('e_dy').value||0;g.adj.scale=Math.max(5,+$('e_scale').value||100);g.adj.adv=$('e_adv').value;bump();setEdView(g);renderGrid();saveDb();layoutDirty();};
@@ -803,23 +806,17 @@ function renderEditor(){
   $('e_sl').addEventListener('mouseover',e=>{const l=e.target.closest('label');hl(l?+l.dataset.k:null);});
   $('e_sl').addEventListener('mouseleave',()=>hl(null));
 }
-function hl(k){const sv=$('edView').querySelector('svg');if(!sv)return;sv.querySelectorAll('polyline[data-k]').forEach(p=>{const on=k===null||+p.dataset.k===k;p.style.opacity=on?1:0.15;});}
+function hl(k){const sv=$('edView').querySelector('svg');if(!sv)return;sv.querySelectorAll('[data-k]').forEach(p=>{const on=k===null||+p.dataset.k===k;p.style.opacity=on?1:0.15;});}
 let bSel='user';
 function renderBaseInfo(){
   $('fontList').innerHTML=FS.order.map((id,i)=>{const f=fontObj(id);const n=f?fontCount(f):0;
-    return`<div class="fl${id===bSel?' sel':''}" data-id="${id}"><label><input type="checkbox" data-on="${id}"${FS.on[id]?' checked':''}${f?'':' disabled'}><span><b>${i+1}.</b> ${esc(fontLabel(id))}<br><span class="hint">${f?n+'字':'未読込'}</span></span></label>
-      ${FS.order.length>1?`<button type="button" class="sm" data-up="${id}"${i===0?' disabled':''}>↑</button><button type="button" class="sm" data-dn="${id}"${i===FS.order.length-1?' disabled':''}>↓</button><button type="button" class="sm" data-sel="${id}">調整</button>`:''}</div>`;}).join('');
+    return`<div class="fl${id===bSel?' sel':''}" data-id="${id}"><label><input type="checkbox" data-on="${id}"${FS.on[id]?' checked':''}${f?'':' disabled'}><span><b>${i+1}.</b> ${esc(fontLabel(id))}<br><span class="hint">${f?n+'字':'未読込'}</span></span></label></div>`;}).join('');
   const f=fontObj(bSel);
   $('B_selName').textContent=fontLabel(bSel);
   if(f&&f.calib){$('B_em').value=f.calib.em;$('B_x0').value=f.calib.x0;$('B_y0').value=f.calib.y0;}else{$('B_em').value='';$('B_x0').value='';$('B_y0').value='';}
-  $('btnBaseAuto').textContent=bSel==='user'?'漢字の大きさから自動設定':'初期値に戻す';
   const act=FS.order.filter(id=>FS.on[id]&&fontObj(id)).map(id=>fontLabel(id));
   $('baseBadge').textContent=(act.length?`元フォント：${act.join(' → ')}`:'元フォント：なし')+`／自作：${charMap.size}字`;
 }
-$('fontList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.sel){bSel=b.dataset.sel;renderBaseInfo();return;}
-  const id=b.dataset.up||b.dataset.dn;if(!id)return;const i=FS.order.indexOf(id),j=i+(b.dataset.up?-1:1);if(j<0||j>=FS.order.length)return;
-  [FS.order[i],FS.order[j]]=[FS.order[j],FS.order[i]];saveFonts();bump();refreshManage();layoutDirty();});
 $('fontList').addEventListener('change',e=>{const c=e.target.closest('input[data-on]');if(!c)return;FS.on[c.dataset.on]=c.checked;saveFonts();bump();refreshManage();layoutDirty();});
 function covChars(){return[...new Set(cps($('covText').value).filter(c=>!/\s/.test(c)))];}
 function renderCov(){
@@ -832,7 +829,6 @@ function renderCov(){
   covChars._b=base;covChars._n=none;
 }
 function refreshManage(){rebuildMap();renderGrid();renderEditor();renderBaseInfo();renderCov();}
-
 async function addFiles(list){
   const files=[...list].filter(f=>/\.svg$/i.test(f.name));
   if(!files.length){toast('SVGファイルがありません');return;}
@@ -843,7 +839,7 @@ async function addFiles(list){
     const p=parseOwn(src);if(p.warn.includes('SVGとして読み込めません')){bad++;continue;}
     const ch=p.tplChar&&cps(p.tplChar).length===1?p.tplChar:charFromName(f.name);
     const ex=ch?G.find(g=>g.char===ch):G.find(g=>g.name===name);
-    if(ex){Object.assign(ex,{name,src,p,adj:{dx:0,dy:0,scale:100,adv:''},off:[]});rep++;}
+    if(ex){Object.assign(ex,{name,src,p,adj:{dx:0,dy:0,scale:100,adv:'',wc:ex.adj.wc||''},off:[]});rep++;}
     else{G.push({id:nextId++,name,src,char:ch,adj:{dx:0,dy:0,scale:100,adv:''},off:[],p});add++;}
     if(k%40===39){$('loadStat').textContent='読み込み中… '+(k+1)+'/'+files.length;await new Promise(r=>setTimeout(r));}
   }
@@ -854,7 +850,6 @@ async function addFiles(list){
 async function reparseAll(){$('loadStat').textContent='再計算中…';for(let k=0;k<G.length;k++){G[k].p=parseOwn(G[k].src);if(k%60===59)await new Promise(r=>setTimeout(r));}
   $('loadStat').textContent='';bump();refreshManage();layoutDirty();}
 function loadGlyphList(list){G=[];nextId=1;for(const x of list||[])G.push({id:nextId++,name:x.name,src:x.src,char:x.char||'',adj:Object.assign({dx:0,dy:0,scale:100,adv:''},x.adj||{}),off:x.off||[],p:parseOwn(x.src)});selId=G[0]?G[0].id:null;page=0;bump();}
-
 /* events (manage) */
 $('btnFiles').onclick=()=>$('fFiles').click();$('btnDir').onclick=()=>$('fDir').click();
 $('fFiles').onchange=e=>{addFiles(e.target.files);e.target.value='';};$('fDir').onchange=e=>{addFiles(e.target.files);e.target.value='';};
@@ -881,13 +876,11 @@ $('fBase').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
     else throw new Error('LFF・KSTのどちらの形式でもありません');
     setBase(f.name,text,null);saveBase();bSel='user';FS.on.user=true;saveFonts();refreshManage();layoutDirty();
     toast(`${kind}フォントを読み込みました（${BASE.glyphs.size}文字）`);}catch(er){toast('読み込めませんでした：'+er.message);}};
-$('btnBaseClr').onclick=()=>{if(!BASE||!confirm('読み込んだフォントを外しますか？（内蔵フォントはそのまま使えます）'))return;BASE=null;bump();saveBase();refreshManage();layoutDirty();};
+$('btnBaseClr').onclick=()=>{if(!BASE||!confirm('読み込んだフォントを外しますか？'))return;BASE=null;bump();saveBase();refreshManage();layoutDirty();};
 ['B_em','B_x0','B_y0'].forEach(id=>$(id).addEventListener('input',()=>{const f=fontObj(bSel);if(!f||!f.calib)return;const v=parseFloat($(id).value);if(!isFinite(v)||(id==='B_em'&&v<=0))return;
-  f.calib[{B_em:'em',B_x0:'x0',B_y0:'y0'}[id]]=v;if(bSel==='user')saveBase();else{FS.cal[bSel]=Object.assign({},f.calib);saveFonts();}bump();renderGrid();renderEditor();layoutDirty();}));
-$('btnBaseAuto').onclick=()=>{const f=fontObj(bSel);if(!f)return;
-  if(bSel==='user'){autoCalib();saveBase();toast('自動設定しました');}else{f.calib=Object.assign({},f.defCal);delete FS.cal[bSel];saveFonts();toast('初期値に戻しました');}
-  bump();refreshManage();layoutDirty();};
-const DKEYS=['specH','specHW','specFW','tolPct','simpPct','join','ignFrame','inclFill'];let rpT=null;
+  f.calib[{B_em:'em',B_x0:'x0',B_y0:'y0'}[id]]=v;saveBase();bump();renderGrid();renderEditor();layoutDirty();}));
+$('btnBaseAuto').onclick=()=>{if(!BASE)return;autoCalib();saveBase();toast('自動設定しました');bump();refreshManage();layoutDirty();};
+const DKEYS=['specH','specHW','specFW','keepCurve','tolPct','simpPct','join','ignFrame','inclFill'];let rpT=null;
 for(const k of DKEYS){const el=$('D_'+k);el.addEventListener(el.type==='checkbox'?'change':'input',()=>{
   if(el.type==='checkbox')D[k]=el.checked;else{const v=parseFloat(el.value);if(!isFinite(v)||(k.startsWith('spec')&&v<=0))return;D[k]=k==='tolPct'?Math.max(0.005,v):v;}
   saveDb();if(['tolPct','ignFrame','inclFill'].includes(k)){clearTimeout(rpT);rpT=setTimeout(reparseAll,400);}else{if(k.startsWith('spec')&&BASE){autoCalib();saveBase();}bump();refreshManage();layoutDirty();}});}
@@ -919,19 +912,19 @@ function fxCheck(l){if(!l.length){toast('書き出す文字がありません');
 $('btnFxLff').onclick=()=>{const l=fxGlyphs();if(!fxCheck(l))return;const S=9;
   let o=`# Format:            LibreCAD Font 1\n# Creator:           Stroke Glyph Studio\n# Version:           1\n# Name:              ${fxName()}\n# Encoding:          UTF-8\n# LetterSpacing:     ${fmt(S/6,3)}\n# WordSpacing:       ${fmt(S*specFw(true),3)}\n# LineSpacingFactor: 1.6\n# Author:            \n# License:           \n# Spec:              cell 100mm / body ${D.specH}mm (half ${D.specHW}, full ${D.specFW}) centered\n\n`;
   for(const[ch,r]of l){o+=`[${hex(ch).toLowerCase().padStart(4,'0')}] ${ch}\n`+r.strokes.map(s=>s.map(([u,v])=>fmt(u*S,4)+','+fmt(v*S,4)).join(';')).join('\n')+'\n\n';}
-  download(fxName()+'.lff',o,'text/plain');toast(`LFFを書き出しました（${l.length}文字）`);};
+  download(fxName()+'.lff',o,'text/plain');toast(`LFFを書き出しました（${l.length}文字・曲線は折れ線に変換）`);};
 $('btnFxSvg').onclick=()=>{const l=fxGlyphs();if(!fxCheck(l))return;const U=1000;
-  const g=l.map(([ch,r])=>{const d=r.strokes.map(s=>'M '+s.map(([u,v])=>fmt(u*U,1)+' '+fmt(v*U,1)).join(' L ')).join(' ');
+  const g=l.map(([ch,r])=>{const d=r.curves.map(n=>nodesD(n,([u,v])=>[u*U,v*U],1)).join(' ');
     return`<glyph unicode="${esc(ch)}" glyph-name="u${hex(ch)}" horiz-adv-x="${fmt(r.adv*U,1)}" d="${d}"/>`;}).join('\n');
   const o=`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" version="1.1">\n<metadata>${esc(fxName())} - Stroke Glyph Studio / body ${D.specH}mm (half ${D.specHW}, full ${D.specFW}) centered in 100mm cell</metadata>\n<defs>\n<font id="${esc(fxName())}" horiz-adv-x="${fmt(specFw(false)*U)}">\n<font-face font-family="${esc(fxName())}" units-per-em="${U}" ascent="${U}" descent="0" cap-height="${U}" x-height="${U*0.7}"/>\n<missing-glyph horiz-adv-x="${fmt(specFw(true)*U)}"/>\n<glyph unicode=" " glyph-name="space" horiz-adv-x="${fmt(specFw(true)*U)}"/>\n${g}\n</font>\n</defs>\n</svg>\n`;
   download(fxName()+'.svg',o,'image/svg+xml');toast(`SVGフォントを書き出しました（${l.length}文字）`);};
 $('btnFxJson').onclick=()=>{const l=fxGlyphs();if(!fxCheck(l))return;
   const o={name:fxName(),app:'stroke_glyph_studio',spec:{cell:100,bodyH:D.specH,halfW:D.specHW,fullW:D.specFW,unit:'1 = body height',origin:'body bottom-left, y up'},
-    glyphs:Object.fromEntries(l.map(([ch,r])=>[ch,{adv:+fmt(r.adv,4),src:r.src,strokes:r.strokes.map(s=>s.map(([u,v])=>[+fmt(u,4),+fmt(v,4)]))}]))};
+    glyphs:Object.fromEntries(l.map(([ch,r])=>[ch,{adv:+fmt(r.adv,4),src:r.src,paths:r.curves.map(n=>nodesD(n,null,5)),strokes:r.strokes.map(s=>s.map(([u,v])=>[+fmt(u,4),+fmt(v,4)]))}]))};
   download(fxName()+'.json',JSON.stringify(o),'application/json');toast(`JSONを書き出しました（${l.length}文字）`);};
 $('btnFxZip').onclick=()=>{const l=fxGlyphs();if(!fxCheck(l))return;const B=D.specH;
   const files=l.map(([ch,r])=>{const bw=r.fw*B,Lx=50-bw/2,Bt=50+B/2;
-    const body=r.strokes.map(s=>`  <polyline points="${s.map(([u,v])=>fmt(Lx+u*B,3)+','+fmt(Bt-v*B,3)).join(' ')}"/>`).join('\n');
+    const body=r.curves.map(n=>`  <path d="${nodesD(n,([u,v])=>[Lx+u*B,Bt-v*B])}"/>`).join('\n');
     return{name:tplName(ch),data:`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="100mm" viewBox="0 0 100 100" data-sfb-char="${esc(ch)}">\n <g fill="none" stroke="#000" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round">\n${body}\n </g>\n</svg>\n`};});
   download(fxName()+'_'+l.length+'文字.zip',makeZip(files));toast(`${l.length}文字のSVGを書き出しました`);};
 $('btnEmbed').onclick=()=>{
@@ -945,7 +938,6 @@ $('btnEmbed').onclick=()=>{
   download(`stroke_glyph_studio_${BASE?safeName(BASE.name.replace(/\.[^.]+$/,'')):'own'}.html`,html,'text/html');
   toast('元フォント入りのHTMLを書き出しました');
 };
-
 /* ================= 文字入力・出力 ================= */
 const LDEF={text:'山田 太郎 様\nStroke Glyph Studio',mode:'h',size:10,ls:0.5,lineF:1.5,spaceW:50,advMode:'frame',sideB:8,align:'start',ox:20,oy:20,
   pathSrc:'arc',pathIdx:0,pathScale:1,pathDx:0,pathDy:0,arcCx:105,arcCy:150,arcR:60,arcA0:-150,arcSw:120,pathRev:false,
@@ -958,14 +950,16 @@ const VROT_FULL=new Set([...'ー－—―‐…‥〜～（）「」『』【】
 function vRot(ch){return VROT_FULL.has(ch)||isHalf(ch);}
 function metrics(r,ch){
   if(L.advMode==='prop'&&r&&r.bb){const sb=L.sideB/100;return{adv:(r.bb.x1-r.bb.x0)+sb,shift:-r.bb.x0+sb/2};}
-  return{adv:r?r.adv:(isHalf(ch)?0.5:1),shift:0};
+  return{adv:r?r.adv:specFw(isHalf(ch)),shift:0};
 }
 const isSpace=ch=>ch===' '||ch==='\u3000'||ch==='\t';
-const spaceAdv=ch=>ch==='\u3000'?1:L.spaceW/100;
+const spaceAdv=ch=>ch==='\u3000'?specFw(false):L.spaceW/100;
 function noneBox(fw){return[[[0,-(1-ASC)],[fw,-(1-ASC)],[fw,ASC],[0,ASC],[0,-(1-ASC)]],[[0,-(1-ASC)],[fw,ASC]]];}
+/* 文字ごとの配置は「移動・回転・拡大」だけなので、ベジェ曲線は形を崩さずにそのまま変換できる */
 function emit(items,ch,r,m,M){
-  if(!r){items.push({ch,src:'none',polys:noneBox(m.adv).map(s=>s.map(([u,v])=>M(u,v)))});return;}
-  items.push({ch,src:r.src,polys:r.strokes.map(s=>s.map(([u,v])=>M(u+m.shift,v)))});
+  if(!r){const bx=noneBox(m.adv).map(s=>s.map(([u,v])=>M(u,v)));items.push({ch,src:'none',polys:bx,curves:bx});return;}
+  const f=([u,v])=>M(u+m.shift,v);
+  items.push({ch,src:r.src,polys:r.strokes.map(s=>s.map(f)),curves:(r.curves||r.strokes).map(n=>mapNodes(n,f))});
 }
 function getPathPts(){
   let pts=null;
@@ -1054,7 +1048,7 @@ function renderLayout(){
   s+=`<rect x="0" y="0" width="${L.pw}" height="${L.ph}" fill="#fff"/>`;
   for(const g of R.guides)s+=`<polyline points="${pl(g)}" fill="none" stroke="#94a3b8" stroke-width="${sw*0.8}" stroke-dasharray="${fmt(sw*4)} ${fmt(sw*3)}"/>`;
   if(R.guides[0]){const g=R.guides[0];s+=`<circle cx="${fmt(g[0][0])}" cy="${fmt(g[0][1])}" r="${sw*3}" fill="#94a3b8"/>`;}
-  for(const it of R.items)s+=`<g stroke="${col[it.src]}" stroke-width="${it.src==='none'?sw*0.6:sw}" fill="none" stroke-linecap="round" stroke-linejoin="round"${it.src==='none'?' stroke-dasharray="'+fmt(sw*2)+'"':''}>`+it.polys.map(p=>`<polyline points="${pl(p)}"/>`).join('')+'</g>';
+  for(const it of R.items)s+=`<g stroke="${col[it.src]}" stroke-width="${it.src==='none'?sw*0.6:sw}" fill="none" stroke-linecap="round" stroke-linejoin="round"${it.src==='none'?' stroke-dasharray="'+fmt(sw*2)+'"':''}>`+it.curves.map(n=>`<path d="${nodesD(n)}"/>`).join('')+'</g>';
   s+='</svg>';
   $('stage').innerHTML=s;
   const nOwn=R.items.filter(i=>i.src==='own').length,nB=R.items.filter(i=>i.src==='base').length,nN=R.items.filter(i=>i.src==='none').length;
@@ -1067,7 +1061,7 @@ function outputSvg(){
   const R=computeLayout();const sw=Math.max(0.02,+L.sw||0.3);
   const own=R.items.filter(i=>i.src==='own'),base=L.outBase?R.items.filter(i=>i.src==='base'):[];
   if(!own.length&&!base.length){toast('出力する文字がありません');return;}
-  const grp=it=>`  <g data-char="${esc(it.ch)}">`+it.polys.map(p=>`<polyline points="${pl(p)}"/>`).join('')+'</g>';
+  const grp=it=>`  <g data-char="${esc(it.ch)}">`+it.curves.map(n=>`<path d="${nodesD(n)}"/>`).join('')+'</g>';
   const layer=(id,label,arr)=>`<g id="${id}" inkscape:groupmode="layer" inkscape:label="${label}" fill="none" stroke="#000000" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">\n${arr.map(grp).join('\n')}\n</g>\n`;
   let body='';
   if(L.outGuide&&R.guides.length)body+=`<g id="guide" inkscape:groupmode="layer" inkscape:label="ガイド（パス）" fill="none" stroke="#999999" stroke-width="${sw}" stroke-dasharray="${fmt(sw*4)} ${fmt(sw*3)}">\n${R.guides.map(g=>`  <polyline points="${pl(g)}"/>`).join('\n')}\n</g>\n`;
@@ -1075,7 +1069,7 @@ function outputSvg(){
   else{const all=R.items.filter(i=>i.src==='own'||(L.outBase&&i.src==='base'));body+=layer('text','文字',all);}
   const svg=`<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="${L.pw}mm" height="${L.ph}mm" viewBox="0 0 ${L.pw} ${L.ph}">
-<!-- Stroke Glyph Studio v1 / 単位 mm -->
+<!-- Stroke Glyph Studio v4 / 単位 mm / 線は path（直線＋3次ベジェ） -->
 ${body}</svg>
 `;
   download(safeName(L.fname||'output')+'.svg',svg,'image/svg+xml');
@@ -1113,19 +1107,15 @@ $('btnTplMissing').onclick=()=>exportTemplates(renderLayout._missing||[],'');
 $('usedChips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const ch=c.dataset.c;
   if(c.classList.contains('own')){const g=charMap.get(ch);if(g){selId=g.id;$('q').value='';$('flt').value='all';page=0;showPage('pgManage');step(0);}}
   else exportTemplates([ch]);});
-
 /* ================= tabs / init ================= */
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.page===id));
   if(id==='pgManage')refreshManage();else layoutDirty();}
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showPage(t.dataset.page)));
-
 (async()=>{
   await openDb();
   let emb=null;try{emb=JSON.parse($('sfbEmbed').textContent);}catch(e){}
   const fs=await idbGet('fonts');const fsrc=fs||(emb&&emb.fonts);
-  if(fsrc){const o=fsrc.order&&fsrc.order.slice();if(o&&FDEF.order.every(k=>o.includes(k))&&o.length===FDEF.order.length)FS.order=o;Object.assign(FS.on,fsrc.on||{});FS.cal=Object.assign({},fsrc.cal||{});}
-  $('baseBadge').textContent='内蔵フォントを準備中…';
-  await loadBuiltins();
+  if(fsrc&&fsrc.on)FS.on.user=fsrc.on.user!==false;
   const b=await idbGet('base');
   try{if(b&&b.text)setBase(b.name,b.text,b.calib);else if(emb&&emb.base){setBase(emb.base.name,emb.base.text,emb.base.calib);saveBase();}}catch(e){console.warn(e);}
   const d=await idbGet('db');
@@ -1136,7 +1126,7 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>show
   const ps=await idbGet('pathsvg');if(ps&&ps.src){try{setPath(ps.name,ps.src);}catch(e){}}
   setLUI();rebuildMap();renderBaseInfo();renderLayout();
 })();
-window.__SGS={get G(){return G},get BASE(){return BASE},BUILT,FS,kstToLff,normBase,L,D,computeLayout,charFromName,makeTemplate,resolve};
+window.__SGS={get G(){return G},get BASE(){return BASE},FS,kstToLff,normBase,parsePathNodes,nodesD,L,D,computeLayout,charFromName,makeTemplate,resolve};
 })();
 </script>
 </body>
