@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stroke Glyph Studio v10</title>
+<title>Stroke Glyph Studio v11</title>
 <style>
 :root{--bg:#f4f5f7;--pn:#fff;--bd:#d6d9de;--tx:#1f2328;--mu:#667085;--ac:#2563eb;--wa:#d97706;--er:#dc2626;--ok:#059669;--sel:#dbeafe;--base:#2563eb}
 *{box-sizing:border-box}
@@ -87,6 +87,15 @@ button.dg{color:var(--er)}
 #zPct{min-width:74px;text-align:center;font-variant-numeric:tabular-nums}
 .only-gap,.only-pitch{}
 #metricPick svg{max-height:260px}
+.pp{display:flex;justify-content:center;margin:6px 0 8px}
+.ppa{position:relative;background:#fff;border:2px solid #334155;border-radius:3px;box-shadow:2px 2px 0 rgba(148,163,184,.45)}
+.ppm{position:absolute;border:1px dashed #cbd5e1;pointer-events:none}
+.ppbox{position:absolute;background:rgba(249,115,22,.22);border:1px solid #f97316;pointer-events:none}
+.ppg{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:3px;gap:3px}
+.ppb{border:1px dashed transparent;background:transparent;border-radius:4px;font-size:15px;line-height:1;color:#475569;padding:0;min-width:0}
+.ppb:hover{background:rgba(37,99,235,.12);border-color:#93c5fd}
+.ppb.on{background:rgba(37,99,235,.85);color:#fff;border:1px solid #1d4ed8}
+.ppb:focus-visible{outline:2px solid #2563eb}
 .empty{color:var(--mu);padding:26px;text-align:center;grid-column:1/-1}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:6px;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90vw}
 #toast.on{opacity:.95}
@@ -109,7 +118,7 @@ button.dg{color:var(--er)}
 </head>
 <body>
 <header>
-  <h1>Stroke Glyph Studio <small>v10</small></h1>
+  <h1>Stroke Glyph Studio <small>v11</small></h1>
   <button type="button" class="tab on" data-page="pgLayout">文字入力・出力</button>
   <button type="button" class="tab" data-page="pgManage">文字管理</button>
   <span class="sp"></span>
@@ -142,6 +151,15 @@ button.dg{color:var(--er)}
     <div class="row"><label>詰め時の余白</label><input type="number" id="L_sideB" step="1" min="0"> %</div>
     <div class="row"><label>揃え</label><select id="L_align"><option value="start">先頭（左・上）</option><option value="center">中央</option><option value="end">末尾（右・下）</option><option value="fit" class="only-path">パスの長さに均等割り</option></select></div>
     <p class="hint only-path">閉じたパス（円・閉じた図形）で「均等割り」にすると、最後の文字から先頭の文字へのつなぎ目も同じ間隔で一周します。末尾にスペースを入れると、そのつなぎ目にスペース1文字分のあきができます。</p>
+  </div></details>
+  <details class="pn" open><summary>用紙上の位置（ワンクリック）</summary><div class="bx">
+    <div class="pp"><div class="ppa" id="posPaper"><div class="ppm" id="posMargin"></div><div class="ppbox" id="posBox"></div><div class="ppg" id="posGrid"></div></div></div>
+    <div class="hint" id="posInfo" style="text-align:center"></div>
+    <div class="row"><label>余白 左右 / 上下</label><input type="number" id="L_posMX" step="1" min="0"><input type="number" id="L_posMY" step="1" min="0"> mm</div>
+    <div class="row"><label>合わせる範囲</label><select id="L_posRef"><option value="body">文字本体の枠</option><option value="ink">線の外形（実際に描く線）</option></select></div>
+    <div class="row only-flow"><label><input type="checkbox" id="L_posAlign"> 行の揃えも合わせる</label></div>
+    <div class="row"><label><input type="checkbox" id="L_posLock"> 文字・大きさを変えても位置を保つ</label></div>
+    <p class="hint">図のボタンを押すと、文字全体の範囲を用紙のその位置（余白の内側）へ移動します。横書きでは左・中央・右に合わせて行の揃えも変わります（縦書きは上・中央・下）。パスに沿う場合は、パス（円弧の中心、または読み込んだパスの移動量）ごと移動します。座標を直接変えると、この位置指定は解除されます。</p>
   </div></details>
   <details class="pn only-flow" open><summary>位置</summary><div class="bx">
     <div class="row"><label>基準点 X / Y</label><input type="number" id="L_ox" step="1"><input type="number" id="L_oy" step="1"> mm</div>
@@ -978,7 +996,7 @@ $('btnEmbed').onclick=()=>{
   toast('元フォント入りのHTMLを書き出しました');
 };
 /* ================= 文字入力・出力 ================= */
-const LDEF={text:'山田 太郎 様\nStroke Glyph Studio',mode:'h',size:10,lsMode:'gap',ls:0.5,pitch:10.5,lineF:1.5,spaceW:50,advMode:'frame',sideB:8,align:'start',ox:20,oy:20,
+const LDEF={text:'山田 太郎 様\nStroke Glyph Studio',mode:'h',pos:'',posMX:15,posMY:15,posRef:'body',posAlign:true,posLock:false,size:10,lsMode:'gap',ls:0.5,pitch:10.5,lineF:1.5,spaceW:50,advMode:'frame',sideB:8,align:'start',ox:20,oy:20,
   pathSrc:'arc',pathIdx:0,pathScale:1,pathDx:0,pathDy:0,arcCx:105,arcCy:150,arcR:60,arcA0:-150,arcSw:120,pathRev:false,
   pStart:0,pOff:2,pAnchor:'base',pAnchorH:'c',pShowBox:true,pFrame:'square',pCircleD:100,pOrient:'tan',pRot:0,paper:'A4P',pw:210,ph:297,sw:0.3,outBase:true,outSplit:true,outGuide:false,fname:'output'};
 const L=Object.assign({},LDEF);
@@ -1042,7 +1060,7 @@ function spacing(ws){const pm=L.lsMode==='pitch',P=pitchMM(),g=+L.ls||0,c=[];let
   return{c,tot:ws.length?c[ws.length-1]+ws[ws.length-1]/2:0};}
 function computeLayout(){
   rebuildMap();
-  const items=[],guides=[],warn=[],marks=[],starts=[];let overflow=0;
+  const items=[],bodies=[],guides=[],warn=[],marks=[],starts=[];let overflow=0;
   const size=Math.max(0.1,+L.size||10),ls=+L.ls||0;
   const res=ch=>isSpace(ch)?null:resolve(ch);
   if(L.mode==='h'){
@@ -1051,7 +1069,7 @@ function computeLayout(){
       const S=spacing(cs.map(c=>c.m.adv*size)),width=S.tot;
       let x=L.align==='center'?L.ox-width/2:(L.align==='end'||L.align==='fit')?L.ox-width:L.ox;
       const by=L.oy+ASC*size+i*size*L.lineF;
-      cs.forEach((c,j)=>{if(!isSpace(c.ch)){const x0=x+S.c[j]-c.m.adv*size/2;emit(items,c.ch,c.r,c.m,(u,v)=>[x0+u*size,by-v*size]);}});
+      cs.forEach((c,j)=>{if(!isSpace(c.ch)){const x0=x+S.c[j]-c.m.adv*size/2;bodies.push([[x0,by-size],[x0+c.m.adv*size,by]]);emit(items,c.ch,c.r,c.m,(u,v)=>[x0+u*size,by-v*size]);}});
     });
   }else if(L.mode==='v'){
     L.text.split('\n').forEach((line,i)=>{
@@ -1061,6 +1079,7 @@ function computeLayout(){
       let y=L.align==='center'?L.oy-H/2:(L.align==='end'||L.align==='fit')?L.oy-H:L.oy;
       cs.forEach((c,j)=>{
         if(!isSpace(c.ch)){const y0=y+S.c[j]-c.h/2,a=c.m.adv;
+          if(c.rot)bodies.push([[cx-size/2,y0],[cx+size/2,y0+c.h]]);else bodies.push([[cx-a*size/2,y0],[cx+a*size/2,y0+size]]);
           if(c.rot)emit(items,c.ch,c.r,c.m,(u,v)=>[cx+(v-CEN)*size,y0+c.h/2+(u-a/2)*size]);
           else if(VPUNCT.has(c.ch))emit(items,c.ch,c.r,c.m,(u,v)=>[cx+(u-a/2+0.55)*size,y0+(ASC-(v+0.55))*size]);
           else emit(items,c.ch,c.r,c.m,(u,v)=>[cx+(u-a/2)*size,y0+(ASC-v)*size]);}
@@ -1068,7 +1087,7 @@ function computeLayout(){
     });
   }else{
     const pts=getPathPts();
-    if(!pts||pts.length<2){warn.push(L.pathSrc==='imp'?'パスのSVGを読み込んでください':'パスがありません');return{items,guides,warn,overflow,marks,starts,closed:false};}
+    if(!pts||pts.length<2){warn.push(L.pathSrc==='imp'?'パスのSVGを読み込んでください':'パスがありません');return{items,bodies,guides,warn,overflow,marks,starts,closed:false};}
     guides.push(pts);
     const P=pathTool(pts);
     const cs=cps(L.text.replace(/\r?\n/g,' ')).map(ch=>{const r=res(ch);return{ch,r,m:isSpace(ch)?{adv:spaceAdv(ch),shift:0}:metrics(r,ch)};});
@@ -1139,9 +1158,10 @@ function computeLayout(){
     if(L.align==='start'||L.align==='fit')starts.push(P.at(L.pStart));
     if(L.align==='end'||(L.align==='fit'&&!P.closed))starts.push(P.at(P.Lt-L.pStart));
     if(overflow)warn.push(`${overflow}文字がパスからはみ出しています`);
-    return{items,guides,warn,overflow,marks,starts,closed:P.closed};
+    for(const m of marks)if(!m.sp)bodies.push(m.body);
+    return{items,bodies,guides,warn,overflow,marks,starts,closed:P.closed};
   }
-  return{items,guides,warn,overflow,marks,starts,closed:false};
+  return{items,bodies,guides,warn,overflow,marks,starts,closed:false};
 }
 const pl=(pts)=>pts.map(p=>fmt(p[0],3)+','+fmt(p[1],3)).join(' ');
 /* ---- パスに合わせる位置：図で選ぶ ---- */
@@ -1181,6 +1201,7 @@ $('anchorPick').addEventListener('click',e=>{const c=e.target.closest('[data-v]'
   L.pAnchor=c.dataset.v;L.pAnchorH=c.dataset.h;$('L_pAnchor').value=L.pAnchor;$('L_pAnchorH').value=L.pAnchorH;
   idbPut('layout',()=>L);layoutDirty();});
 function renderLayout(){
+  if(L.posLock&&L.pos)snapPos(L.pos,true);
   const R=computeLayout();const sw=Math.max(0.02,+L.sw||0.3);
   const col={own:'#111827',base:'#2563eb',none:'#dc2626'};
   const pw=+L.pw||210,ph=+L.ph||297,Mg=Math.max(8,Math.max(pw,ph)*0.06),lim=Math.max(pw,ph);
@@ -1220,8 +1241,52 @@ function renderLayout(){
   const used=new Map();for(const it of R.items)if(!used.has(it.ch))used.set(it.ch,it.src);
   $('usedChips').innerHTML=[...used].map(([c,src])=>`<span class="chip ${src}" data-c="${esc(c)}" title="${src==='own'?'自作文字（クリックで編集）':src==='base'?'元フォントで代用中（クリックで下書きを書き出し）':'データなし（クリックで空の下書きを書き出し）'}">${esc(c)}</span>`).join('');
   renderLayout._missing=[...used].filter(([,s])=>s!=='own').map(([c])=>c);
-  renderAnchorPick();renderMetric();
+  renderAnchorPick();renderMetric();renderPosPick(R);
 }
+/* ---- 用紙上の位置（ワンクリック） ---- */
+const POS_KEYS=['tl','tc','tr','ml','mc','mr','bl','bc','br'];
+const POS_LABEL={tl:'左上',tc:'上・中央',tr:'右上',ml:'左・中央',mc:'中央',mr:'右・中央',bl:'左下',bc:'下・中央',br:'右下'};
+const POS_ARW={tl:'↖',tc:'↑',tr:'↗',ml:'←',mc:'●',mr:'→',bl:'↙',bc:'↓',br:'↘'};
+function layoutBox(R){
+  const bb=pts=>{let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(const p of pts){x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1]);}return isFinite(x0)?{x0,y0,x1,y1}:null;};
+  const ink=()=>{const a=[];for(const it of R.items)for(const p of it.polys)for(const q of p)a.push(q);return a;};
+  const body=()=>{const a=[];for(const b of R.bodies)for(const q of b)a.push(q);return a;};
+  return L.posRef==='ink'?(bb(ink())||bb(body())):(bb(body())||bb(ink()));
+}
+function posShift(dx,dy){
+  if(L.mode==='path'){if(L.pathSrc==='arc'){L.arcCx=+fmt(L.arcCx+dx,3);L.arcCy=+fmt(L.arcCy+dy,3);}else{L.pathDx=+fmt(L.pathDx+dx,3);L.pathDy=+fmt(L.pathDy+dy,3);}}
+  else{L.ox=+fmt(L.ox+dx,3);L.oy=+fmt(L.oy+dy,3);}
+}
+const POS_FIELDS=['ox','oy','arcCx','arcCy','pathDx','pathDy','align'];
+function syncPosUI(){for(const k of POS_FIELDS){const el=$('L_'+k);if(el&&document.activeElement!==el)el.value=L[k];}}
+function snapPos(k,quiet){
+  const col=k[1],row=k[0];
+  if(L.posAlign&&L.mode!=='path'){const na=L.mode==='h'?{l:'start',c:'center',r:'end'}[col]:{t:'start',m:'center',b:'end'}[row];if(na)L.align=na;}
+  const pw=+L.pw||210,ph=+L.ph||297,mx=Math.max(0,+L.posMX||0),my=Math.max(0,+L.posMY||0);
+  for(let it=0;it<2;it++){
+    const b=layoutBox(computeLayout());if(!b){if(!quiet)toast('配置する文字がありません');return false;}
+    const w=b.x1-b.x0,h=b.y1-b.y0;
+    const tx=col==='l'?mx:col==='r'?pw-mx-w:(pw-w)/2,ty=row==='t'?my:row==='b'?ph-my-h:(ph-h)/2;
+    const dx=tx-b.x0,dy=ty-b.y0;if(Math.abs(dx)<1e-4&&Math.abs(dy)<1e-4)break;posShift(dx,dy);
+  }
+  syncPosUI();idbPut('layout',()=>L);return true;
+}
+function renderPosPick(R){
+  const pw=+L.pw||210,ph=+L.ph||297,H=150,Wmax=270;let h=H,w=H*pw/ph;if(w>Wmax){w=Wmax;h=Wmax*ph/pw;}
+  const k=w/pw,pp=$('posPaper');pp.style.width=fmt(w,1)+'px';pp.style.height=fmt(h,1)+'px';
+  const mx=Math.max(0,+L.posMX||0),my=Math.max(0,+L.posMY||0),mg=$('posMargin');
+  Object.assign(mg.style,{left:fmt(mx*k,1)+'px',top:fmt(my*k,1)+'px',width:fmt(Math.max(0,pw-2*mx)*k,1)+'px',height:fmt(Math.max(0,ph-2*my)*k,1)+'px'});
+  const b=layoutBox(R),bx=$('posBox');
+  if(b){const x0=Math.max(-4,b.x0*k),y0=Math.max(-4,b.y0*k),x1=Math.min(w+4,b.x1*k),y1=Math.min(h+4,b.y1*k);
+    Object.assign(bx.style,{display:x1>x0&&y1>y0?'':'none',left:fmt(x0,1)+'px',top:fmt(y0,1)+'px',width:fmt(Math.max(1,x1-x0),1)+'px',height:fmt(Math.max(1,y1-y0),1)+'px'});}
+  else bx.style.display='none';
+  const gd=$('posGrid');
+  if(!gd.children.length)gd.innerHTML=POS_KEYS.map(p=>`<button type="button" class="ppb" data-pos="${p}" title="${POS_LABEL[p]}に配置" aria-label="${POS_LABEL[p]}に配置">${POS_ARW[p]}</button>`).join('');
+  gd.querySelectorAll('.ppb').forEach(x=>{const on=x.dataset.pos===L.pos;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
+  $('posInfo').innerHTML=(L.pos?`位置：<b>${POS_LABEL[L.pos]}</b>${L.posLock?'（固定中）':''}`:'位置：座標で指定中')+(b?`／文字の範囲 ${fmt(b.x1-b.x0,1)} × ${fmt(b.y1-b.y0,1)} mm（左上 ${fmt(b.x0,1)}, ${fmt(b.y0,1)}）`:'')+'<br><span style="color:#f97316">■</span> 文字の範囲　<span style="color:#94a3b8">┅</span> 余白';
+}
+$('posGrid').addEventListener('click',e=>{const bt=e.target.closest('[data-pos]');if(!bt)return;
+  L.pos=bt.dataset.pos;if(snapPos(L.pos))toast(`${POS_LABEL[L.pos]}に配置しました`);idbPut('layout',()=>L);layoutDirty();});
 /* ---- 文字の大きさ・間隔の図 ---- */
 function renderMetric(){
   const host=$('metricPick');if(!host)return;
@@ -1362,7 +1427,7 @@ function outputSvg(){
   else{const all=R.items.filter(i=>i.src==='own'||(L.outBase&&i.src==='base'));body+=layer('text','文字',all);}
   const svg=`<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="${L.pw}mm" height="${L.ph}mm" viewBox="0 0 ${L.pw} ${L.ph}">
-<!-- Stroke Glyph Studio v10 / 単位 mm / 線は path（直線＋3次ベジェ） -->
+<!-- Stroke Glyph Studio v11 / 単位 mm / 線は path（直線＋3次ベジェ） -->
 ${body}</svg>
 `;
   download(safeName(L.fname||'output')+'.svg',svg,'image/svg+xml');
@@ -1384,6 +1449,8 @@ for(const k of LKEYS){const el=$('L_'+k);if(!el)continue;
     else if(k==='pathIdx')L[k]=+el.value;else L[k]=el.value;
     if(k==='paper'&&PAPERS[L.paper]){[L.pw,L.ph]=PAPERS[L.paper];$('L_pw').value=L.pw;$('L_ph').value=L.ph;}
     if(k==='pw'||k==='ph'){L.paper='custom';$('L_paper').value='custom';}
+    if(['ox','oy','arcCx','arcCy','pathDx','pathDy'].includes(k))L.pos='';
+    if(k==='posMX'||k==='posMY'||k==='posRef'){if(L.pos&&!L.posLock)snapPos(L.pos,true);}
     if(k==='lsMode'){/* 切り替え時：見た目が変わらないよう、全角の文字（円の枠では円）を基準に換算 */
       const sz=Math.max(0.1,+L.size||10),W=(L.mode==='path'&&L.pFrame==='circle')?frameEm()*sz:L.mode==='v'?sz:specFw(false)*sz;
       if(L.lsMode==='pitch')L.pitch=+fmt(W+(+L.ls||0),2);else L.ls=+fmt(pitchMM()-W,2);
